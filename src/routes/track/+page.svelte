@@ -1,10 +1,32 @@
 <script>
-	const showTitles = ["Peaky Blinders", "Breaking Bad", "Chernobyl", "Game of Thrones", "Game of Thrones", "Game of Thrones"]
+	import { onMount } from "svelte"
+
+	// const showTitles = ["Peaky Blinders", "Breaking Bad", "Chernobyl", "Game of Thrones", "Game of Thrones", "Game of Thrones"]
+
+	let trackingListItems = null
+
+	onMount(async () => {
+		const res = await fetch("/api/trakt/tracking")
+		if (res.ok) {
+			trackingListItems = await res.json()
+		} else {
+			trackingListItems = null
+		}
+	})
 </script>
 
 <h1 class="p-4 text-3xl">Track</h1>
 
-<div class="flex flex-col gap-2">
+<div class="flex flex-col gap-4">
+	{#each trackingListItems as trackingListItem}
+		<div class="flex gap-2">
+			<div>{trackingListItem.rank}</div>
+			<div>{trackingListItem.show.title}</div>
+		</div>
+	{/each}
+</div>
+
+<!-- <div class="flex flex-col gap-2">
 	{#each showTitles as showTitle}
 		<div class="relative w-full overflow-hidden rounded">
 			<img src="https://placehold.co/600x400/AAA/AAA/png" alt={showTitle} class="h-full w-full object-cover" />
@@ -27,4 +49,4 @@
 			</div>
 		</div>
 	{/each}
-</div>
+</div> -->
