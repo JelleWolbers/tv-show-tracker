@@ -1,10 +1,10 @@
 import { redirect } from "@sveltejs/kit"
-import { TRAKT_CLIENT_ID, TRAKT_CLIENT_SECRET } from "$env/static/private"
+import { TRAKT_CLIENT_ID, TRAKT_CLIENT_SECRET, TRAKT_REDIRECT_URI } from "$env/static/private"
 
 export async function GET({ url, cookies }) {
 	const code = url.searchParams.get("code")
 	if (!code) {
-		throw redirect(302, "/")
+		throw redirect(302, "/auth/login")
 	}
 
 	const res = await fetch("https://api.trakt.tv/oauth/token", {
@@ -14,7 +14,7 @@ export async function GET({ url, cookies }) {
 			code,
 			client_id: TRAKT_CLIENT_ID,
 			client_secret: TRAKT_CLIENT_SECRET,
-			redirect_uri: "http://localhost:5173/auth/callback",
+			redirect_uri: TRAKT_REDIRECT_URI,
 			grant_type: "authorization_code",
 		}),
 	})
