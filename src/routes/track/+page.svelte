@@ -2,6 +2,8 @@
 	const showTitles = ["Peaky Blinders", "Breaking Bad", "Chernobyl", "Game of Thrones", "Game of Thrones", "Game of Thrones"]
 </script>
 
+<h1 class="p-4 text-3xl">Track</h1>
+
 <div class="flex flex-col gap-2">
 	{#each showTitles as showTitle}
 		<div class="relative w-full overflow-hidden rounded">
