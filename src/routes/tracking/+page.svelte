@@ -3,25 +3,25 @@
 
 	// const showTitles = ["Peaky Blinders", "Breaking Bad", "Chernobyl", "Game of Thrones", "Game of Thrones", "Game of Thrones"]
 
-	let trackingListItems = null
+	let trackingItems = null
 
 	onMount(async () => {
 		const res = await fetch("/api/trakt/tracking")
 		if (res.ok) {
-			trackingListItems = await res.json()
+			trackingItems = await res.json()
 		} else {
-			trackingListItems = null
+			trackingItems = null
 		}
 	})
 </script>
 
-<h1 class="p-4 text-3xl">Track</h1>
+<h1 class="p-4 text-3xl">Tracking</h1>
 
 <div class="flex flex-col gap-4">
-	{#each trackingListItems as trackingListItem}
+	{#each trackingItems as trackingItem}
 		<div class="flex gap-2">
-			<div>{trackingListItem.rank}</div>
-			<div>{trackingListItem.show.title}</div>
+			<div>{trackingItem.rank}</div>
+			<div>{trackingItem.show.title}</div>
 		</div>
 	{/each}
 </div>
