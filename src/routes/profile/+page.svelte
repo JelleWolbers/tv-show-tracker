@@ -20,7 +20,6 @@
 <div class="p-4">
 	{#if $page.data.loggedIn}
 		<div class="py-2 text-lg">Welcome, {$page.data.user.username}!</div>
-		<div class="py-2">{JSON.stringify(user)}</div>
 		<div class="py-2">
 			<a href="/auth/logout" class="flex cursor-pointer gap-2 rounded bg-purple-700 p-2">
 				<img src={traktLogo} alt="trakt logo" class="size-6" />
