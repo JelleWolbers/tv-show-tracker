@@ -7,6 +7,7 @@
 		const res = await fetch("/api/trakt/watchlist")
 		if (res.ok) {
 			watchlistItems = await res.json()
+			watchlistItems = watchlistItems.filter((item) => item.type === "show")
 		} else {
 			watchlistItems = null
 		}
