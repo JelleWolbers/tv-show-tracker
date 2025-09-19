@@ -1,48 +1,25 @@
 <script>
-	import { onMount } from "svelte"
-	import { page } from "$app/stores"
-
-	let watchlistItems = null
-	let loading = true
-	let error = null
-
-	onMount(async () => {
-		try {
-			const res = await fetch(`/api/trakt/watchlist`)
-			if (!res.ok) {
-				const err = await res.json().catch(() => ({})) // in case response is not JSON
-				error = err.error ?? `Server error (${res.status})`
-				return
-			}
-			watchlistItems = await res.json()
-			watchlistItems = watchlistItems.filter((item) => item.type === "show")
-		} catch (err) {
-			error = err.message
-		} finally {
-			loading = false
-		}
-	})
+	import { watchlist, watchlistIsLoading, watchlistErrorMessage } from "$lib/stores/watchlist.svelte.js"
 </script>
 
 <h1 class="p-4 text-3xl">Watchlist</h1>
 
 <div class="p-4">
-	{#if loading}
+	{#if $watchlistIsLoading}
 		<p>Loading...</p>
-	{:else if error}
-		<p class="text-red-600">Error: {error}</p>
-	{:else if $page.data.loggedIn}
+	{:else if $watchlistErrorMessage}
+		<p class="text-red-600">Error: {$watchlistErrorMessage}</p>
+	{:else if $watchlist.length}
 		<div class="flex flex-col gap-4">
-			{#each watchlistItems as watchlistItem}
+			{#each $watchlist as watchlistItem}
 				<div class="flex gap-2">
 					<div>{watchlistItem.rank}</div>
 					<div>{watchlistItem.show.title}</div>
+					<div>({watchlistItem.show.year})</div>
 				</div>
 			{/each}
 		</div>
 	{:else}
-		<div class="py-2">
-			<p>You're logged out. Please go to the <a href="/profile" class="cursor-pointer rounded bg-purple-700 px-2 py-1"> profile page </a> to log in.</p>
-		</div>
+		<p>No TV Shows in your watchlist</p>
 	{/if}
 </div>
