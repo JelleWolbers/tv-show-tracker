@@ -1,20 +1,16 @@
 import { json } from "@sveltejs/kit"
-import { TRAKT_CLIENT_ID } from "$env/static/private"
+import { fetchFromTrakt } from "$lib/server/trakt.js"
 
 export async function GET({ cookies }) {
 	const token = cookies.get("trakt_token")
 	if (!token) return json({ error: "Not authenticated" }, { status: 401 })
+	const { access_token: accessToken } = JSON.parse(token)
 
-	const { access_token } = JSON.parse(token)
-
-	const res = await fetch("https://api.trakt.tv/users/me", {
-		headers: {
-			Authorization: `Bearer ${access_token}`,
-			"trakt-api-version": "2",
-			"trakt-api-key": TRAKT_CLIENT_ID,
-		},
-	})
-
-	const data = await res.json()
-	return json(data)
+	try {
+		const data = await fetchFromTrakt(`/users/me`, accessToken)
+		return json(data)
+	} catch (error) {
+		console.error("Failed to fetch from Trakt. Error: ", error)
+		return json({ error: "Failed to fetch from Trakt" }, { status: 500 })
+	}
 }

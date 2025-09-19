@@ -4,13 +4,22 @@
 	import traktLogo from "$lib/assets/trakt-logo.svg"
 
 	let user = null
+	let loading = true
+	let error = null
 
 	onMount(async () => {
-		const res = await fetch("/api/trakt/me")
-		if (res.ok) {
+		try {
+			const res = await fetch(`/api/trakt/me`)
+			if (!res.ok) {
+				const err = await res.json().catch(() => ({})) // in case response is not JSON
+				error = err.error ?? `Server error (${res.status})`
+				return
+			}
 			user = await res.json()
-		} else {
-			user = null
+		} catch (err) {
+			error = err.message
+		} finally {
+			loading = false
 		}
 	})
 </script>
@@ -18,7 +27,11 @@
 <h1 class="p-4 text-3xl">Profile</h1>
 
 <div class="p-4">
-	{#if $page.data.loggedIn}
+	{#if loading}
+		<p>Loading...</p>
+	{:else if error}
+		<p class="text-red-600">Error: {error}</p>
+	{:else if $page.data.loggedIn}
 		<div class="py-2 text-lg">Welcome, {$page.data.user.username}!</div>
 		<div class="py-2">
 			<a href="/auth/logout" class="flex cursor-pointer gap-2 rounded bg-purple-700 p-2">
