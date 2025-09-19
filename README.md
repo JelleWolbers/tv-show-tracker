@@ -1,1 +1,10 @@
 # TV Show Tracker
+
+A simple TV Show tracker based on [Trakt.tv](trakt.tv). It's meant for people who'd like to track tv shows but do not care for things like user comments, memes, feeds, friend updates etc.
+
+## Requirements
+
+- [Trakt.tv](https://trakt.tv/auth/signup_method) account. The app does not work without it.
+- A `Watchlist` list (with that **exact** title). Trakt creates this list is by default.
+- A `Tracking` list (with that **exact** title). You need to create this list yourself ([Profile -> Lists](https://trakt.tv/users/me/lists) -> Add List).
+    - This gives you full control over which shows are displayed instead of relying on things like the time since you last watched an episode.
