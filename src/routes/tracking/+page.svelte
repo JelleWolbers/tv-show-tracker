@@ -1,29 +1,52 @@
 <script>
 	import { onMount } from "svelte"
+	import { page } from "$app/stores"
 
 	// const showTitles = ["Peaky Blinders", "Breaking Bad", "Chernobyl", "Game of Thrones", "Game of Thrones", "Game of Thrones"]
 
-	let trackingItems = null
+	let trackingListItems = null
+	let loading = true
+	let error = null
 
 	onMount(async () => {
-		const res = await fetch("/api/trakt/tracking")
-		if (res.ok) {
-			trackingItems = await res.json()
-		} else {
-			trackingItems = null
+		try {
+			const res = await fetch(`/api/trakt/tracking`)
+			if (!res.ok) {
+				const err = await res.json().catch(() => ({})) // in case response is not JSON
+				error = err.error ?? `Server error (${res.status})`
+				return
+			}
+			trackingListItems = await res.json()
+			trackingListItems = trackingListItems.filter((item) => item.type === "show")
+		} catch (err) {
+			error = err.message
+		} finally {
+			loading = false
 		}
 	})
 </script>
 
 <h1 class="p-4 text-3xl">Tracking</h1>
 
-<div class="flex flex-col gap-4">
-	{#each trackingItems as trackingItem}
-		<div class="flex gap-2">
-			<div>{trackingItem.rank}</div>
-			<div>{trackingItem.show.title}</div>
+<div class="p-4">
+	{#if loading}
+		<p>Loading...</p>
+	{:else if error}
+		<p class="text-red-600">Error: {error}</p>
+	{:else if $page.data.loggedIn}
+		<div class="flex flex-col gap-4">
+			{#each trackingListItems as trackingListItem}
+				<div class="flex gap-2">
+					<div>{trackingListItem.rank}</div>
+					<div>{trackingListItem.show.title}</div>
+				</div>
+			{/each}
 		</div>
-	{/each}
+	{:else}
+		<div class="py-2">
+			<p>You're logged out. Please go to the <a href="/profile" class="cursor-pointer rounded bg-purple-700 px-2 py-1"> profile page </a> to log in.</p>
+		</div>
+	{/if}
 </div>
 
 <!-- <div class="flex flex-col gap-2">
