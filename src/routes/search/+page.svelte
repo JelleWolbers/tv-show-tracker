@@ -9,8 +9,12 @@
 		loading = true
 		error = null
 		try {
-			const res = await fetch(`/api/trakt/search?query=${encodeURIComponent(query)}`)
-			if (!res.ok) throw new Error(`Error ${res.status}`)
+			const res = await fetch(`/api/trakt/search?query=${query}`)
+			if (!res.ok) {
+				const err = await res.json().catch(() => ({})) // in case response is not JSON
+				error = err.error ?? `Server error (${res.status})`
+				return
+			}
 			results = await res.json()
 		} catch (err) {
 			error = err.message
@@ -27,7 +31,7 @@
 <h1 class="p-4 text-3xl">Search</h1>
 
 <div class="p-4">
-	<input type="text" placeholder="Search tv shows ..." bind:value={query} on:keydown={handleKeydown} class="w-full rounded bg-gray-100 p-2 text-gray-900" />
+	<input type="text" placeholder="Search shows..." bind:value={query} on:keydown={handleKeydown} class="w-full rounded bg-gray-100 p-2 text-gray-900" />
 </div>
 
 <div class="p-4">
