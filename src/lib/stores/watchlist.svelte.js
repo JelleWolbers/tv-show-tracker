@@ -14,7 +14,9 @@ export async function loadWatchlist() {
 			watchlistErrorMessage.set(errorObjectOrEmptyObject.error ?? `Server error (${res.status})`)
 			return
 		}
-		watchlist.set(await res.json())
+		const watchlistItems = await res.json()
+		const watchlistItemsOnlyShows = watchlistItems.filter((item) => item.type === "show")
+		watchlist.set(watchlistItemsOnlyShows)
 	} catch (error) {
 		watchlistErrorMessage.set(error.message)
 	} finally {
