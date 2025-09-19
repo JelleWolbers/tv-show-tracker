@@ -9,7 +9,7 @@
 
 	onMount(async () => {
 		try {
-			const res = await fetch(`/api/trakt/me`)
+			const res = await fetch(`/api/trakt/profile`)
 			if (!res.ok) {
 				const err = await res.json().catch(() => ({})) // in case response is not JSON
 				error = err.error ?? `Server error (${res.status})`
