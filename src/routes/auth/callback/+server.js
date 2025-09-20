@@ -3,9 +3,7 @@ import { TRAKT_CLIENT_ID, TRAKT_CLIENT_SECRET, TRAKT_REDIRECT_URI } from "$env/s
 
 export async function GET({ url, cookies }) {
 	const code = url.searchParams.get("code")
-	if (!code) {
-		throw redirect(302, "/auth/login")
-	}
+	if (!code) throw redirect(302, "/auth/login")
 
 	const res = await fetch("https://api.trakt.tv/oauth/token", {
 		method: "POST",
