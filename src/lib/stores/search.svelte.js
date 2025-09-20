@@ -1,10 +1,12 @@
-import { writable } from "svelte/store"
+import { writable, get } from "svelte/store"
 
+export const searchQuery = writable("")
 export const searchResults = writable([])
 export const searchIsLoading = writable(false)
 export const searchErrorMessage = writable(null)
 
-export async function searchShows(query) {
+export async function searchShows() {
+	const query = get(searchQuery)
 	if (!query) {
 		searchResults.set([])
 		return
