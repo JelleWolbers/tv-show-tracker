@@ -1,9 +1,10 @@
-import adapter from "@sveltejs/adapter-static"
+import vercelAdapter from "@sveltejs/adapter-vercel"
+import { sveltePreprocess } from "svelte-preprocess"
 
-export default {
+const config = {
+	preprocess: sveltePreprocess(),
 	kit: {
-		adapter: adapter({
-			fallback: "200.html",
-		}),
+		adapter: vercelAdapter(),
 	},
 }
+export default config
