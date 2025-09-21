@@ -1,16 +1,25 @@
 <script>
-	import { user, userIsLoading, userErrorMessage } from "$lib/stores/user.svelte.js"
+	import { profile, profileIsLoading } from "$lib/stores/profile.svelte.js"
+	import { userIsLoggedIn, login, logout } from "$lib/stores/auth.svelte.js"
 	import traktLogoUrl from "$lib/assets/trakt-logo.svg"
 </script>
 
 <h1 class="p-4 text-3xl">Profile</h1>
 
 <div class="p-4">
-	{#if $userIsLoading}
+	{#if $profileIsLoading}
 		<p>Loading...</p>
-	{:else if $userErrorMessage}
-		<p class="text-red-600">Error: {$userErrorMessage}</p>
+	{:else if $userIsLoggedIn}
+		<p class="text-green-600">Welcome {$profile.username}</p>
+		<button onclick={logout} class="flex cursor-pointer gap-2 rounded bg-purple-700 p-2">
+			<img src={traktLogoUrl} alt="Trakt logo" class="size-6" />
+			<div>Logout</div>
+		</button>
 	{:else}
-		<div class="text-lg">Welcome, {$user.username}!</div>
+		<p class="text-red-600">You are not logged in.</p>
+		<button onclick={login} class="flex cursor-pointer gap-2 rounded bg-purple-700 p-2">
+			<img src={traktLogoUrl} alt="Trakt logo" class="size-6" />
+			<div>Login with Trakt.tv</div>
+		</button>
 	{/if}
 </div>

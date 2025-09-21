@@ -2,18 +2,20 @@
 	import "../app.css"
 	import { onMount } from "svelte"
 	import { page } from "$app/stores"
-	import { loadUser } from "$lib/stores/user.svelte.js"
+	import { checkIfUserIsAuthenticated } from "$lib/stores/auth.svelte.js"
 	import { loadWatchlist } from "$lib/stores/watchlist.svelte.js"
 	import { loadTracking } from "$lib/stores/tracking.svelte.js"
+	import { loadProfile } from "$lib/stores/profile.svelte.js"
 	import favicon from "$lib/assets/favicon.svg"
 
 	let { children } = $props()
 	const isPathActive = (path) => $page.url.pathname.startsWith(path)
 
 	onMount(() => {
-		loadUser()
+		checkIfUserIsAuthenticated()
 		loadWatchlist()
 		loadTracking()
+		loadProfile()
 	})
 </script>
 

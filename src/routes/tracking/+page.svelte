@@ -6,7 +6,7 @@
 
 <h1 class="p-4 text-3xl">Tracking</h1>
 
-<!-- <div class="p-4">
+<div class="p-4">
 	{#if $trackingListIsLoading}
 		<p>Loading...</p>
 	{:else if $trackingListErrorMessage}
@@ -24,7 +24,7 @@
 	{:else}
 		<p>No TV Shows in your tracking list</p>
 	{/if}
-</div> -->
+</div>
 
 <div class="flex flex-col gap-2">
 	{#each showTitles as showTitle}
