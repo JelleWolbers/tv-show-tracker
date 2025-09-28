@@ -17,7 +17,7 @@
 		<p>Loading...</p>
 	{:else if $searchErrorMessage}
 		<p class="text-red-600">Error: {$searchErrorMessage}</p>
-		<p>You can login on the profile page</p>
+		<p>You can log in on the profile page</p>
 	{:else if $searchResults.length}
 		<div class="flex flex-col gap-4">
 			{#each $searchResults as searchResult}

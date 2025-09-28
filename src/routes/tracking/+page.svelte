@@ -20,7 +20,7 @@
 						<div class="relative flex p-2">
 							<div class="grow overflow-hidden">
 								<div class="truncate text-lg">S01E01</div>
-								<div class="truncate text-lg">The Bear and the Maiden Fair</div>
+								<div class="truncate text-lg">The Bear and the Maiden</div>
 							</div>
 							<div class="flex h-full cursor-pointer items-center hover:text-cyan-600">
 								<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8">
