@@ -9,6 +9,7 @@
 		<p>Loading...</p>
 	{:else if $trackingListErrorMessage}
 		<p class="text-red-600">Error: {$trackingListErrorMessage}</p>
+		<p>You can log in on the profile page</p>
 	{:else if $trackingList.length}
 		<div class="flex flex-col gap-2">
 			{#each $trackingList as trackingListItem}

@@ -9,6 +9,7 @@
 		<p>Loading...</p>
 	{:else if $watchlistErrorMessage}
 		<p class="text-red-600">Error: {$watchlistErrorMessage}</p>
+		<p>You can log in on the profile page</p>
 	{:else if $watchlist.length}
 		<div class="flex flex-col gap-4">
 			{#each $watchlist as watchlistItem}
