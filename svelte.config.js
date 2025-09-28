@@ -1,5 +1,5 @@
-import vercelAdapter from "@sveltejs/adapter-vercel"
 import { sveltePreprocess } from "svelte-preprocess"
+import vercelAdapter from "@sveltejs/adapter-vercel"
 
 const config = {
 	preprocess: sveltePreprocess(),
