@@ -2,6 +2,8 @@
 
 A simple TV Show tracker based on [Trakt.tv](trakt.tv). It's meant for people who'd like to track tv shows but do not care for things like user comments, memes, feeds, friend updates etc.
 
+There are many apps that work with Trakt; you can switch to another one at any time. You can also easily import/export your data from/to other sources using one of many official or community tools.
+
 ## Requirements
 
 - [Trakt.tv](https://trakt.tv/auth/signup_method) account. The app does not work without it.
