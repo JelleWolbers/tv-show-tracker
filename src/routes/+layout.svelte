@@ -4,7 +4,7 @@
 	import { page } from "$app/stores"
 	import { checkIfUserIsAuthenticated } from "$lib/stores/auth.svelte.js"
 	import { loadWatchlist } from "$lib/stores/watchlist.svelte.js"
-	import { loadTracking } from "$lib/stores/tracking.svelte.js"
+	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
 	import { loadProfile } from "$lib/stores/profile.svelte.js"
 	import favicon from "$lib/assets/favicon.svg"
 
@@ -14,7 +14,7 @@
 	onMount(() => {
 		checkIfUserIsAuthenticated()
 		loadWatchlist()
-		loadTracking()
+		loadTracklist()
 		loadProfile()
 	})
 </script>
@@ -41,11 +41,11 @@
 			</svg>
 			<div class:font-bold={isPathActive("/watchlist")}>Watchlist</div>
 		</a>
-		<a href="/tracking" class="flex flex-col items-center">
-			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width={isPathActive("/tracking") ? 2 : 1.5} stroke="currentColor" class="size-6">
+		<a href="/tracklist" class="flex flex-col items-center">
+			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width={isPathActive("/tracklist") ? 2 : 1.5} stroke="currentColor" class="size-6">
 				<path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
 			</svg>
-			<div class:font-bold={isPathActive("/tracking")}>Tracking</div>
+			<div class:font-bold={isPathActive("/tracklist")}>Tracklist</div>
 		</a>
 		<a href="/profile" class="flex flex-col items-center">
 			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width={isPathActive("/profile") ? 2 : 1.5} stroke="currentColor" class="size-6">
