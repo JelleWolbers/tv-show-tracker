@@ -7,7 +7,7 @@ export async function GET({ cookies }) {
 	const { access_token: accessToken } = JSON.parse(token)
 
 	try {
-		const data = await fetchFromTrakt(`/users/me/lists/tracking/items/shows/rank/asc?extended=images`, accessToken)
+		const data = await fetchFromTrakt(`/users/me/lists/tracklist/items/shows/rank/asc?extended=images`, accessToken)
 		return json(data)
 	} catch (error) {
 		console.error("Failed to fetch from Trakt. Error: ", error)
