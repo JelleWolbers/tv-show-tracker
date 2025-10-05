@@ -10,7 +10,7 @@ export async function GET({ cookies, url }) {
 	if (!query) return json([])
 
 	try {
-		const data = await fetchFromTrakt(`/search/show?query=${encodeURIComponent(query)}`, accessToken)
+		const data = await fetchFromTrakt(`/search/show?query=${encodeURIComponent(query)}&extended=images`, accessToken)
 		return json(data)
 	} catch (error) {
 		console.error("Failed to fetch from Trakt. Error: ", error)
