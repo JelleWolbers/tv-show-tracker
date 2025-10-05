@@ -4,7 +4,7 @@
 
 <h1 class="p-4 text-3xl">Watchlist</h1>
 
-<div class="p-4">
+<div class="p-2">
 	{#if $watchlistIsLoading}
 		<p>Loading...</p>
 	{:else if $watchlistErrorMessage}
@@ -13,10 +13,11 @@
 	{:else if $watchlist.length}
 		<div class="flex flex-col gap-4">
 			{#each $watchlist as watchlistItem}
-				<div class="flex gap-2">
-					<div>{watchlistItem.rank}</div>
-					<div>{watchlistItem.show.title}</div>
-					<div>({watchlistItem.show.year})</div>
+				<div class="flex h-32 w-full overflow-hidden rounded border">
+					<img src={`https://${watchlistItem.show.images.poster}`} alt={`${watchlistItem.show.title} poster image`} class="w-32 border-r object-cover" />
+					<div class="flex grow flex-col justify-between overflow-hidden">
+						<div class="p-2 text-center text-lg font-bold">{watchlistItem.show.title}</div>
+					</div>
 				</div>
 			{/each}
 		</div>
