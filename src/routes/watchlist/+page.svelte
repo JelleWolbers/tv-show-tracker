@@ -15,7 +15,7 @@
 			{#each $watchlist as watchlistItem}
 				<div class="flex h-32 w-full overflow-hidden rounded border">
 					<img src={`https://${watchlistItem.show.images.poster}`} alt={`${watchlistItem.show.title} poster image`} class="w-32 border-r object-cover" />
-					<div class="flex grow flex-col justify-between overflow-hidden">
+					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="p-2 text-center text-lg font-bold">{watchlistItem.show.title}</div>
 					</div>
 				</div>
