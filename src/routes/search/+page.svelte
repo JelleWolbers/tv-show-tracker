@@ -1,16 +1,64 @@
 <script>
 	import { searchShows, searchQuery, searchResults, searchIsLoading, searchErrorMessage } from "$lib/stores/search.svelte.js"
+	import { loadWatchlist } from "$lib/stores/watchlist.svelte.js"
 
 	function handleKeydown(event) {
 		if (event.key === "Enter") searchShows()
 	}
+
+	async function addShowToWatchlist(traktShowId) {
+		try {
+			const response = await fetch("/api/trakt/watchlist", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					shows: [{ ids: { trakt: traktShowId } }],
+				}),
+			})
+
+			const data = await response.json()
+
+			if (!response.ok) {
+				temporarilyShowStatusMessage(`Error: ${data.error}`)
+				return
+			}
+
+			if (data.added?.shows) {
+				temporarilyShowStatusMessage(`Added to watchlist!`)
+			} else if (data.existing?.shows) {
+				temporarilyShowStatusMessage(`Show is already on watchlist.`)
+			} else {
+				temporarilyShowStatusMessage(`Something went wrong..`)
+				console.warn(`Something went wrong in data response: `, data)
+			}
+
+			loadWatchlist()
+		} catch (error) {
+			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+		}
+	}
+
+	function temporarilyShowStatusMessage(message, duration = 3000) {
+		temporaryStatusMessage = message
+		setTimeout(() => {
+			temporaryStatusMessage = ""
+		}, duration)
+	}
+
+	let temporaryStatusMessage = ""
 </script>
 
 <h1 class="p-4 text-3xl">Search</h1>
 
 <div class="p-2">
-	<input type="text" placeholder="Search shows..." bind:value={$searchQuery} onkeydown={handleKeydown} class="w-full rounded bg-gray-100 p-2 text-gray-900" />
+	<input type="text" placeholder="Search shows..." bind:value={$searchQuery} onkeydown={handleKeydown} class="w-full rounded bg-gray-100 p-2 text-center text-gray-900" />
 </div>
+
+{#if temporaryStatusMessage}
+	<div class="p-2">
+		<div class="bg-yellow-600 p-2 text-center">{temporaryStatusMessage}</div>
+	</div>
+{/if}
 
 <div class="p-2">
 	{#if $searchIsLoading}
@@ -26,18 +74,12 @@
 					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="p-2 text-center text-lg font-bold">{searchResult.show.title}</div>
 						<div class="flex justify-center gap-2 p-2">
-							<div class="flex cursor-pointer items-center gap-1 rounded-full bg-cyan-600 px-2 py-1">
-								<div>Add to</div>
-								<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-									<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-								</svg>
-							</div>
-							<div class="flex cursor-pointer items-center gap-1 rounded-full bg-cyan-600 px-2 py-1">
-								<div>Add to</div>
-								<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-									<path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-								</svg>
-							</div>
+							<button onclick={() => addShowToWatchlist(searchResult.show.ids.trakt)} class="flex cursor-pointer items-center gap-1 rounded-full bg-cyan-600 px-2 py-1">
+								<div class="text-sm">Add to watchlist</div>
+							</button>
+							<button class="flex cursor-pointer items-center gap-1 rounded-full bg-cyan-600 px-2 py-1">
+								<div class="text-sm">Add to tracklist</div>
+							</button>
 						</div>
 					</div>
 				</div>
