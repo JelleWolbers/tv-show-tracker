@@ -32,5 +32,5 @@ export async function GET({ url, cookies }) {
 		maxAge: token.expires_in,
 	})
 
-	throw redirect(302, "/tracking")
+	throw redirect(302, "/tracklist")
 }
