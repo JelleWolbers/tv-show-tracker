@@ -1,6 +1,7 @@
 <script>
 	import { searchShows, searchQuery, searchResults, searchIsLoading, searchErrorMessage } from "$lib/stores/search.svelte.js"
 	import { loadWatchlist } from "$lib/stores/watchlist.svelte.js"
+	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
 	import Button from "$lib/components/Button.svelte"
 
 	function handleKeydown(event) {
@@ -34,6 +35,38 @@
 			}
 
 			loadWatchlist()
+		} catch (error) {
+			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+		}
+	}
+
+	async function addShowToTracklist(traktShowId) {
+		try {
+			const response = await fetch("/api/trakt/tracklist", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					shows: [{ ids: { trakt: traktShowId } }],
+				}),
+			})
+
+			const data = await response.json()
+
+			if (!response.ok) {
+				temporarilyShowStatusMessage(`Error: ${data.error}`)
+				return
+			}
+
+			if (data.added?.shows) {
+				temporarilyShowStatusMessage(`Added to tracklist!`)
+			} else if (data.existing?.shows) {
+				temporarilyShowStatusMessage(`Show is already on tracklist.`)
+			} else {
+				temporarilyShowStatusMessage(`Something went wrong..`)
+				console.warn(`Something went wrong in data response: `, data)
+			}
+
+			loadTracklist()
 		} catch (error) {
 			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
 		}
@@ -76,6 +109,7 @@
 						<div class="p-2 text-center text-lg font-bold">{searchResult.show.title}</div>
 						<div class="flex justify-center gap-2 p-2">
 							<Button icon="plus" onclick={() => addShowToWatchlist(searchResult.show.ids.trakt)}>watchlist</Button>
+							<Button icon="plus" onclick={() => addShowToTracklist(searchResult.show.ids.trakt)}>tracklist</Button>
 						</div>
 					</div>
 				</div>

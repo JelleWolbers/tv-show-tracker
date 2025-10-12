@@ -18,5 +18,5 @@
 	{#if IconComponent}
 		<IconComponent />
 	{/if}
-	<div class="text-sm">{@render children?.()}</div>
+	{@render children?.()}
 </button>
