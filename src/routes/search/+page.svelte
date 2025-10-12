@@ -108,8 +108,8 @@
 					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="p-2 text-center text-lg font-bold">{searchResult.show.title}</div>
 						<div class="flex justify-center gap-2 p-2">
-							<Button icon="plus" onclick={() => addShowToWatchlist(searchResult.show.ids.trakt)}>watchlist</Button>
-							<Button icon="plus" onclick={() => addShowToTracklist(searchResult.show.ids.trakt)}>tracklist</Button>
+							<Button type="add" onclick={() => addShowToWatchlist(searchResult.show.ids.trakt)}>watchlist</Button>
+							<Button type="add" onclick={() => addShowToTracklist(searchResult.show.ids.trakt)}>tracklist</Button>
 						</div>
 					</div>
 				</div>

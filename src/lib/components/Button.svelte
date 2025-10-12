@@ -1,20 +1,32 @@
 <script>
 	import PlusIcon from "$lib/assets/PlusIcon.svelte"
+	import MinusIcon from "$lib/assets/MinusIcon.svelte"
+	import ArrowRightIcon from "$lib/assets/ArrowRightIcon.svelte"
 
-	const { children, icon, onclick } = $props()
+	const { children, onclick, type } = $props()
 
-	let IconComponent
-	switch (icon) {
-		case "plus":
+	let IconComponent, colorClass
+	switch (type) {
+		case "add":
 			IconComponent = PlusIcon
+			colorClass = "bg-green-600"
+			break
+		case "remove":
+			IconComponent = MinusIcon
+			colorClass = "bg-red-600"
+			break
+		case "move":
+			colorClass = "bg-cyan-600"
+			IconComponent = ArrowRightIcon
 			break
 		default:
+			colorClass = "bg-gray-600"
 			IconComponent = null
 			break
 	}
 </script>
 
-<button {onclick} class="flex cursor-pointer items-center gap-1 rounded-full bg-cyan-600 px-2 py-1">
+<button {onclick} class="flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 {colorClass}">
 	{#if IconComponent}
 		<IconComponent />
 	{/if}
