@@ -1,6 +1,7 @@
 <script>
 	import { searchShows, searchQuery, searchResults, searchIsLoading, searchErrorMessage } from "$lib/stores/search.svelte.js"
 	import { loadWatchlist } from "$lib/stores/watchlist.svelte.js"
+	import Button from "$lib/components/Button.svelte"
 
 	function handleKeydown(event) {
 		if (event.key === "Enter") searchShows()
@@ -74,12 +75,7 @@
 					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="p-2 text-center text-lg font-bold">{searchResult.show.title}</div>
 						<div class="flex justify-center gap-2 p-2">
-							<button onclick={() => addShowToWatchlist(searchResult.show.ids.trakt)} class="flex cursor-pointer items-center gap-1 rounded-full bg-cyan-600 px-2 py-1">
-								<div class="text-sm">Add to watchlist</div>
-							</button>
-							<button class="flex cursor-pointer items-center gap-1 rounded-full bg-cyan-600 px-2 py-1">
-								<div class="text-sm">Add to tracklist</div>
-							</button>
+							<Button icon="plus" onclick={() => addShowToWatchlist(searchResult.show.ids.trakt)}>watchlist</Button>
 						</div>
 					</div>
 				</div>
