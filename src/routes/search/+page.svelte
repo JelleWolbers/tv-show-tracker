@@ -52,7 +52,7 @@
 <h1 class="p-4 text-3xl">Search</h1>
 
 <div class="p-2">
-	<input type="text" placeholder="Search shows..." bind:value={$searchQuery} onkeydown={handleKeydown} class="w-full rounded bg-gray-100 p-2 text-center text-gray-900" />
+	<input type="text" placeholder="Search shows..." bind:value={$searchQuery} onkeydown={handleKeydown} class="w-full rounded bg-gray-100 p-2 text-gray-900" />
 </div>
 
 {#if temporaryStatusMessage}
