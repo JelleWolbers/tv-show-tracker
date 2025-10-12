@@ -18,7 +18,7 @@
 		<div class="flex flex-col gap-2">
 			{#each $tracklist as tracklistItem}
 				<div class="flex h-32 w-full overflow-hidden rounded border">
-					<img src={`https://${tracklistItem.show.images.poster}`} alt={`${tracklistItem.show.title} poster image`} class="w-32 border-r object-cover" />
+					<img src={`https://${tracklistItem.show.images.poster}`} alt={`${tracklistItem.show.title} poster image`} class="w-32 border-r object-top" />
 					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="truncate p-2 text-center text-lg font-bold">{tracklistItem.show.title}</div>
 						{#if tracklistItem.progress?.next_episode}
