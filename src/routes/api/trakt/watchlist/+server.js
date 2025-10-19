@@ -25,3 +25,17 @@ export async function POST({ cookies, request }) {
 		return json({ error: error.message }, { status: error.status || 500 })
 	}
 }
+
+export async function DELETE({ cookies, request }) {
+	try {
+		const accessToken = getTraktAccessToken(cookies)
+		const body = await request.json()
+		const data = await traktFetch("/sync/watchlist/remove", accessToken, {
+			method: "POST",
+			body,
+		})
+		return json(data)
+	} catch (error) {
+		return json({ error: error.message }, { status: error.status || 500 })
+	}
+}
