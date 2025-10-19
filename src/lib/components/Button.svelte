@@ -2,6 +2,7 @@
 	import PlusIcon from "$lib/assets/PlusIcon.svelte"
 	import MinusIcon from "$lib/assets/MinusIcon.svelte"
 	import ArrowRightIcon from "$lib/assets/ArrowRightIcon.svelte"
+	import CheckIcon from "$lib/assets/CheckIcon.svelte"
 
 	const { children, onclick, type } = $props()
 
@@ -16,8 +17,12 @@
 			colorClass = "bg-red-600"
 			break
 		case "move":
-			colorClass = "bg-cyan-600"
+			colorClass = "bg-yellow-600"
 			IconComponent = ArrowRightIcon
+			break
+		case "check":
+			colorClass = "bg-cyan-600"
+			IconComponent = CheckIcon
 			break
 		default:
 			colorClass = "bg-gray-600"
