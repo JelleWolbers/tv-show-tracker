@@ -1,7 +1,7 @@
 <script>
-	import { profile, profileIsLoading } from "$lib/stores/profile.svelte.js"
-	import { userIsLoggedIn, login, logout } from "$lib/stores/auth.svelte.js"
 	import traktLogoUrl from "$lib/assets/trakt-logo.svg"
+	import { userIsLoggedIn, login, logout } from "$lib/stores/auth.svelte.js"
+	import { profile, profileIsLoading } from "$lib/stores/profile.svelte.js"
 </script>
 
 <h1 class="p-4 text-3xl">Profile</h1>

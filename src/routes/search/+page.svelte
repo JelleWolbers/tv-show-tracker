@@ -1,8 +1,8 @@
 <script>
-	import { searchShows, searchQuery, searchResults, searchIsLoading, searchErrorMessage } from "$lib/stores/search.svelte.js"
-	import { loadWatchlist } from "$lib/stores/watchlist.svelte.js"
-	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
 	import Button from "$lib/components/Button.svelte"
+	import { searchShows, searchQuery, searchResults, searchIsLoading, searchErrorMessage } from "$lib/stores/search.svelte.js"
+	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
+	import { loadWatchlist } from "$lib/stores/watchlist.svelte.js"
 
 	function handleKeydown(event) {
 		if (event.key === "Enter") searchShows()

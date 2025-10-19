@@ -1,7 +1,7 @@
 <script>
-	import { watchlist, watchlistIsLoading, watchlistErrorMessage, loadWatchlist } from "$lib/stores/watchlist.svelte.js"
-	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
 	import Button from "$lib/components/Button.svelte"
+	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
+	import { watchlist, watchlistIsLoading, watchlistErrorMessage, loadWatchlist } from "$lib/stores/watchlist.svelte.js"
 	import { delay } from "$lib/utils/delay.js"
 
 	async function moveShowToTracklist(traktShowId) {
