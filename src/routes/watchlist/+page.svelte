@@ -1,5 +1,5 @@
 <script>
-	import { loadWatchlist, watchlist, watchlistIsLoading, watchlistErrorMessage } from "$lib/stores/watchlist.svelte.js"
+	import { watchlist, watchlistIsLoading, watchlistErrorMessage, loadWatchlist } from "$lib/stores/watchlist.svelte.js"
 	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
 	import Button from "$lib/components/Button.svelte"
 
@@ -73,10 +73,6 @@
 		}
 	}
 
-	async function delay(ms) {
-		return new Promise((resolve) => setTimeout(resolve, ms))
-	}
-
 	function temporarilyShowStatusMessage(message, duration = 3000) {
 		temporaryStatusMessage = message
 		setTimeout(() => {
@@ -85,6 +81,10 @@
 	}
 
 	let temporaryStatusMessage = ""
+
+	async function delay(ms) {
+		return new Promise((resolve) => setTimeout(resolve, ms))
+	}
 </script>
 
 <h1 class="p-4 text-3xl">Watchlist</h1>
