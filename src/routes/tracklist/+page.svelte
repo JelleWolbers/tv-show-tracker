@@ -1,6 +1,46 @@
 <script>
-	import { tracklist, tracklistIsLoading, tracklistErrorMessage, loadTracklist } from "$lib/stores/tracklist.svelte.js"
 	import Button from "$lib/components/Button.svelte"
+	import { tracklist, tracklistIsLoading, tracklistErrorMessage, loadTracklist } from "$lib/stores/tracklist.svelte.js"
+	import { loadWatchlist } from "$lib/stores/watchlist.svelte"
+	import { delay } from "$lib/utils/delay"
+
+	async function moveShowToWatchlist(traktShowId) {
+		await addShowToWatchlist(traktShowId)
+		await delay(1100)
+		await removeShowFromTracklist(traktShowId)
+	}
+
+	async function addShowToWatchlist(traktShowId) {
+		try {
+			const response = await fetch("/api/trakt/watchlist", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					shows: [{ ids: { trakt: traktShowId } }],
+				}),
+			})
+
+			const data = await response.json()
+
+			if (!response.ok) {
+				temporarilyShowStatusMessage(`Error: ${data.error}`)
+				return
+			}
+
+			if (data.added?.shows) {
+				temporarilyShowStatusMessage(`Added to watchlist!`)
+			} else if (data.existing?.shows) {
+				temporarilyShowStatusMessage(`Show is already on watchlist.`)
+			} else {
+				temporarilyShowStatusMessage(`Something went wrong..`)
+				console.warn(`Something went wrong in data response: `, data)
+			}
+
+			loadWatchlist()
+		} catch (error) {
+			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+		}
+	}
 
 	async function removeShowFromTracklist(traktShowId) {
 		try {
@@ -86,6 +126,7 @@
 						{/if}
 						<div class="flex justify-center gap-2 p-1">
 							<Button type="remove" onclick={() => removeShowFromTracklist(tracklistItem.show.ids.trakt)}>tracklist</Button>
+							<Button type="move" onclick={() => moveShowToWatchlist(tracklistItem.show.ids.trakt)}>watchlist</Button>
 						</div>
 					</div>
 				</div>

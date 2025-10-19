@@ -2,6 +2,7 @@
 	import { watchlist, watchlistIsLoading, watchlistErrorMessage, loadWatchlist } from "$lib/stores/watchlist.svelte.js"
 	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
 	import Button from "$lib/components/Button.svelte"
+	import { delay } from "$lib/utils/delay.js"
 
 	async function moveShowToTracklist(traktShowId) {
 		await addShowToTracklist(traktShowId)
@@ -81,10 +82,6 @@
 	}
 
 	let temporaryStatusMessage = ""
-
-	async function delay(ms) {
-		return new Promise((resolve) => setTimeout(resolve, ms))
-	}
 </script>
 
 <h1 class="p-4 text-3xl">Watchlist</h1>
