@@ -101,7 +101,7 @@
 	{:else if $watchlist.length}
 		<div class="flex flex-col gap-4">
 			{#each $watchlist as watchlistItem}
-				<div class="flex h-32 w-full overflow-hidden rounded border">
+				<div class="flex h-30 w-full overflow-hidden rounded border">
 					<img src={`https://${watchlistItem.show.images.poster}`} alt={`${watchlistItem.show.title} poster image`} class="w-32 border-r object-top" />
 					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="p-2 text-center text-lg font-bold">{watchlistItem.show.title}</div>

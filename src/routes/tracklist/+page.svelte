@@ -137,26 +137,19 @@
 	{:else if $tracklist.length}
 		<div class="flex flex-col gap-2">
 			{#each $tracklist as tracklistItem}
-				<div class="flex h-32 w-full overflow-hidden rounded border">
+				<div class="flex h-38 w-full overflow-hidden rounded border">
 					<img src={`https://${tracklistItem.show.images.poster}`} alt={`${tracklistItem.show.title} poster image`} class="w-32 border-r object-top" />
 					<div class="flex grow flex-col justify-around overflow-hidden">
-						<div class="truncate p-1 text-center text-lg font-bold">{tracklistItem.show.title}</div>
+						<div class="truncate p-2 text-center text-lg font-bold">{tracklistItem.show.title}</div>
 						{#if tracklistItem.progress?.next_episode}
-							<div class="relative flex p-1">
-								<div class="grow overflow-hidden">
-									<div class="truncate">S{pad(tracklistItem.progress?.next_episode?.season)}E{pad(tracklistItem.progress?.next_episode?.number)}</div>
-									<div class="truncate">{tracklistItem.progress?.next_episode?.title}</div>
-								</div>
-								<div class="flex h-full cursor-pointer items-center hover:text-cyan-600">
-									<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8">
-										<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-									</svg>
-								</div>
+							<div class="p-2">
+								<div class="text-center">S{pad(tracklistItem.progress?.next_episode?.season)}E{pad(tracklistItem.progress?.next_episode?.number)}</div>
+								<div class="truncate text-center">{tracklistItem.progress?.next_episode?.title}</div>
 							</div>
 						{:else}
-							<div class="p-1 italic">No next episode</div>
+							<div class="p-2 text-center italic">No next episode</div>
 						{/if}
-						<div class="flex justify-center gap-2 p-1">
+						<div class="flex justify-center gap-2 p-2">
 							<Button type="remove" onclick={() => removeShowFromTracklist(tracklistItem.show.ids.trakt)}></Button>
 							<Button type="move" onclick={() => moveShowToWatchlist(tracklistItem.show.ids.trakt)}>watchlist</Button>
 							<Button type="check" onclick={() => markEpisodeAsWatched(tracklistItem.progress?.next_episode?.ids.trakt)}>watched</Button>
