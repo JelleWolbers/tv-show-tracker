@@ -1,5 +1,47 @@
 <script>
-	import { tracklist, tracklistIsLoading, tracklistErrorMessage } from "$lib/stores/tracklist.svelte.js"
+	import { tracklist, tracklistIsLoading, tracklistErrorMessage, loadTracklist } from "$lib/stores/tracklist.svelte.js"
+	import Button from "$lib/components/Button.svelte"
+
+	async function removeShowFromTracklist(traktShowId) {
+		try {
+			const response = await fetch("/api/trakt/tracklist", {
+				method: "DELETE",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					shows: [{ ids: { trakt: traktShowId } }],
+				}),
+			})
+
+			const data = await response.json()
+
+			if (!response.ok) {
+				temporarilyShowStatusMessage(`Error: ${data.error}`)
+				return
+			}
+
+			if (data.deleted?.shows) {
+				temporarilyShowStatusMessage(`Removed from tracklist!`)
+			} else if (data.not_found?.shows) {
+				temporarilyShowStatusMessage(`Show not found.`)
+			} else {
+				temporarilyShowStatusMessage(`Something went wrong..`)
+				console.warn(`Something went wrong in data response: `, data)
+			}
+
+			loadTracklist()
+		} catch (error) {
+			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+		}
+	}
+
+	function temporarilyShowStatusMessage(message, duration = 3000) {
+		temporaryStatusMessage = message
+		setTimeout(() => {
+			temporaryStatusMessage = ""
+		}, duration)
+	}
+
+	let temporaryStatusMessage = ""
 
 	function pad(number) {
 		return number < 10 ? "0" + number : number
@@ -7,6 +49,12 @@
 </script>
 
 <h1 class="p-4 text-3xl">Tracklist</h1>
+
+{#if temporaryStatusMessage}
+	<div class="p-2">
+		<div class="bg-yellow-600 p-2 text-center">{temporaryStatusMessage}</div>
+	</div>
+{/if}
 
 <div class="p-2">
 	{#if $tracklistIsLoading}
@@ -20,9 +68,9 @@
 				<div class="flex h-32 w-full overflow-hidden rounded border">
 					<img src={`https://${tracklistItem.show.images.poster}`} alt={`${tracklistItem.show.title} poster image`} class="w-32 border-r object-top" />
 					<div class="flex grow flex-col justify-around overflow-hidden">
-						<div class="truncate p-2 text-center text-lg font-bold">{tracklistItem.show.title}</div>
+						<div class="truncate p-1 text-center text-lg font-bold">{tracklistItem.show.title}</div>
 						{#if tracklistItem.progress?.next_episode}
-							<div class="relative flex p-2">
+							<div class="relative flex p-1">
 								<div class="grow overflow-hidden">
 									<div class="truncate">S{pad(tracklistItem.progress?.next_episode?.season)}E{pad(tracklistItem.progress?.next_episode?.number)}</div>
 									<div class="truncate">{tracklistItem.progress?.next_episode?.title}</div>
@@ -34,8 +82,11 @@
 								</div>
 							</div>
 						{:else}
-							<div class="p-2 italic">No next episode</div>
+							<div class="p-1 italic">No next episode</div>
 						{/if}
+						<div class="flex justify-center gap-2 p-1">
+							<Button type="remove" onclick={() => removeShowFromTracklist(tracklistItem.show.ids.trakt)}>tracklist</Button>
+						</div>
 					</div>
 				</div>
 			{/each}
