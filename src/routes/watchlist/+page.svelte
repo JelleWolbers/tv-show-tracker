@@ -109,8 +109,8 @@
 					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="p-2 text-center text-lg font-bold">{watchlistItem.show.title}</div>
 						<div class="flex justify-center gap-2 p-2">
-							<Button type="move" onclick={() => moveShowToTracklist(watchlistItem.show.ids.trakt)}>tracklist</Button>
 							<Button type="remove" onclick={() => removeShowFromWatchlist(watchlistItem.show.ids.trakt)}>watchlist</Button>
+							<Button type="move" onclick={() => moveShowToTracklist(watchlistItem.show.ids.trakt)}>tracklist</Button>
 						</div>
 					</div>
 				</div>
