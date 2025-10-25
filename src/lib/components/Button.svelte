@@ -31,7 +31,7 @@
 	}
 </script>
 
-<button {onclick} class="flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 {colorClass}">
+<button {onclick} class="flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-sm {colorClass}">
 	{#if IconComponent}
 		<IconComponent />
 	{/if}
