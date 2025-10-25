@@ -101,12 +101,18 @@
 	{:else if $watchlist.length}
 		<div class="flex flex-col gap-4">
 			{#each $watchlist as watchlistItem}
-				<div class="flex h-30 w-full overflow-hidden rounded border">
+				<div class="relative flex h-30 w-full rounded border">
+					<div class="absolute top-0 left-0 -mt-1 -ml-2">
+						<button class="flex size-6 cursor-pointer items-center justify-center rounded-full bg-red-600" onclick={() => removeShowFromWatchlist(watchlistItem.show.ids.trakt)} aria-label="Remove from watchlist">
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+							</svg>
+						</button>
+					</div>
 					<img src={`https://${watchlistItem.show.images.poster}`} alt={`${watchlistItem.show.title} poster image`} class="w-32 border-r object-top" />
 					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="p-2 text-center text-lg font-bold">{watchlistItem.show.title}</div>
 						<div class="flex justify-center gap-2 p-2">
-							<Button type="remove" onclick={() => removeShowFromWatchlist(watchlistItem.show.ids.trakt)}></Button>
 							<Button type="move" onclick={() => moveShowToTracklist(watchlistItem.show.ids.trakt)}>tracklist</Button>
 						</div>
 					</div>
