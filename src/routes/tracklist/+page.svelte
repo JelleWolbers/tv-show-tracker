@@ -137,7 +137,14 @@
 	{:else if $tracklist.length}
 		<div class="flex flex-col gap-2">
 			{#each $tracklist as tracklistItem}
-				<div class="flex h-38 w-full overflow-hidden rounded border">
+				<div class="relative flex h-38 w-full rounded border">
+					<div class="absolute top-0 left-0 -mt-1 -ml-2">
+						<button class="flex size-6 cursor-pointer items-center justify-center rounded-full bg-red-600" onclick={() => removeShowFromTracklist(tracklistItem.show.ids.trakt)} aria-label="Remove from tracklist">
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+							</svg>
+						</button>
+					</div>
 					<img src={`https://${tracklistItem.show.images.poster}`} alt={`${tracklistItem.show.title} poster image`} class="w-32 border-r object-top" />
 					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="truncate p-2 text-center text-lg font-bold">{tracklistItem.show.title}</div>
@@ -150,7 +157,6 @@
 							<div class="p-2 text-center italic">No next episode</div>
 						{/if}
 						<div class="flex justify-center gap-2 p-2">
-							<Button type="remove" onclick={() => removeShowFromTracklist(tracklistItem.show.ids.trakt)}></Button>
 							<Button type="move" onclick={() => moveShowToWatchlist(tracklistItem.show.ids.trakt)}>watchlist</Button>
 							<Button type="check" onclick={() => markEpisodeAsWatched(tracklistItem.progress?.next_episode?.ids.trakt)}>watched</Button>
 						</div>
