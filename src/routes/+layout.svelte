@@ -23,7 +23,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="flex h-screen w-screen flex-col bg-gray-900 text-gray-100">
+<div class="flex h-screen w-screen flex-col bg-neutral-900 text-gray-100">
 	<main class="relative flex-1 overflow-y-auto p-2">
 		{@render children?.()}
 	</main>
