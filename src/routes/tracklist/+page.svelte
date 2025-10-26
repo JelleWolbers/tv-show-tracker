@@ -145,7 +145,7 @@
 							</svg>
 						</button>
 					</div>
-					<img src={`https://${tracklistItem.show.images.poster}`} alt={`${tracklistItem.show.title} poster image`} class="w-32 border-r object-top" />
+					<img src={`https://${tracklistItem.show.images.poster}`} alt={`${tracklistItem.show.title} poster image`} class="w-32 flex-none border-r object-cover" />
 					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="truncate p-2 text-center text-lg font-bold">{tracklistItem.show.title}</div>
 						{#if tracklistItem.progress?.next_episode}
