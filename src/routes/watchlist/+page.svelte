@@ -99,7 +99,7 @@
 		<p class="text-red-600">Error: {$watchlistErrorMessage}</p>
 		<p>You can log in on the profile page</p>
 	{:else if $watchlist.length}
-		<div class="flex flex-col gap-4">
+		<div class="flex flex-col gap-2">
 			{#each $watchlist as watchlistItem}
 				<div class="relative flex h-30 w-full rounded border">
 					<div class="absolute top-0 left-0 -mt-1 -ml-2">
