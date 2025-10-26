@@ -103,7 +103,7 @@
 	{:else if $searchResults.length}
 		<div class="flex flex-col gap-2">
 			{#each $searchResults as searchResult}
-				<div class="flex h-30 w-full overflow-hidden rounded border">
+				<div class="flex h-30 w-full overflow-hidden rounded border bg-neutral-700">
 					<img src={`https://${searchResult.show.images.poster}`} alt={`${searchResult.show.title} poster image`} class="w-32 border-r object-top" />
 					<div class="flex grow flex-col justify-around overflow-hidden">
 						<div class="p-2 text-center text-lg font-bold">{searchResult.show.title}</div>

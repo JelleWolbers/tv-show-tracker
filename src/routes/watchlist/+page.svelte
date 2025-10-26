@@ -101,7 +101,7 @@
 	{:else if $watchlist.length}
 		<div class="flex flex-col gap-2">
 			{#each $watchlist as watchlistItem}
-				<div class="relative flex h-30 w-full rounded border">
+				<div class="relative flex h-30 w-full rounded border bg-neutral-700">
 					<div class="absolute top-0 left-0 -mt-1 -ml-2">
 						<button class="flex size-6 cursor-pointer items-center justify-center rounded-full bg-red-600" onclick={() => removeShowFromWatchlist(watchlistItem.show.ids.trakt)} aria-label="Remove from watchlist">
 							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
