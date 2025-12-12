@@ -1,8 +1,12 @@
 <script>
 	import PlusIcon from "$lib/assets/PlusIcon.svelte"
 	import MinusIcon from "$lib/assets/MinusIcon.svelte"
+	import CrossIcon from "$lib/assets/CrossIcon.svelte"
 	import ArrowRightIcon from "$lib/assets/ArrowRightIcon.svelte"
 	import CheckIcon from "$lib/assets/CheckIcon.svelte"
+	import ChevronLeftIcon from "$lib/assets/ChevronLeftIcon.svelte"
+	import ChevronRightIcon from "$lib/assets/ChevronRightIcon.svelte"
+	import ThreeBarsIcon from "$lib/assets/ThreeBarsIcon.svelte"
 
 	const { children, onclick, type } = $props()
 
@@ -13,7 +17,7 @@
 			colorClass = "bg-green-600"
 			break
 		case "remove":
-			IconComponent = MinusIcon
+			IconComponent = CrossIcon
 			colorClass = "bg-red-600"
 			break
 		case "move":
@@ -23,6 +27,18 @@
 		case "check":
 			colorClass = "bg-cyan-600"
 			IconComponent = CheckIcon
+			break
+		case "previous":
+			colorClass = "bg-cyan-600"
+			IconComponent = ChevronLeftIcon
+			break
+		case "next":
+			colorClass = "bg-cyan-600"
+			IconComponent = ChevronRightIcon
+			break
+		case "menu":
+			colorClass = "bg-cyan-600"
+			IconComponent = ThreeBarsIcon
 			break
 		default:
 			colorClass = "bg-gray-600"
