@@ -1,4 +1,5 @@
 <script>
+	import MediaCard from "$lib/components/MediaCard.svelte"
 	import Button from "$lib/components/Button.svelte"
 	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
 	import { watchlist, watchlistIsLoading, watchlistErrorMessage, loadWatchlist } from "$lib/stores/watchlist.svelte.js"
@@ -92,34 +93,27 @@
 	</div>
 {/if}
 
-<div class="p-2">
-	{#if $watchlistIsLoading}
-		<p>Loading...</p>
-	{:else if $watchlistErrorMessage}
-		<p class="text-red-600">Error: {$watchlistErrorMessage}</p>
-		<p>You can log in on the profile page</p>
-	{:else if $watchlist.length}
-		<div class="flex flex-col gap-2">
-			{#each $watchlist as watchlistItem}
-				<div class="relative flex h-30 w-full rounded border bg-neutral-700">
-					<div class="absolute top-0 left-0 -mt-1 -ml-2">
-						<button class="flex size-6 cursor-pointer items-center justify-center rounded-full bg-red-600" onclick={() => removeShowFromWatchlist(watchlistItem.show.ids.trakt)} aria-label="Remove from watchlist">
-							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-								<path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-							</svg>
-						</button>
-					</div>
-					<img src={`https://${watchlistItem.show.images.poster}`} alt={`${watchlistItem.show.title} poster image`} class="w-32 flex-none border-r object-cover" />
-					<div class="flex grow flex-col justify-around overflow-hidden">
-						<div class="p-2 text-center text-lg font-bold">{watchlistItem.show.title}</div>
-						<div class="flex justify-center gap-2 p-2">
-							<Button type="move" onclick={() => moveShowToTracklist(watchlistItem.show.ids.trakt)}>tracklist</Button>
-						</div>
-					</div>
+{#if $watchlistIsLoading}
+	<p>Loading...</p>
+{:else if $watchlistErrorMessage}
+	<p class="text-red-600">Error: {$watchlistErrorMessage}</p>
+	<p>You can log in on the profile page</p>
+{:else if $watchlist.length}
+	<div class="flex flex-col gap-2">
+		{#each $watchlist as watchlistItem}
+			<MediaCard height="6rem" imageSrc={`https://${watchlistItem.show.images.poster}`} imageAlt={`${watchlistItem.show.title} poster image`}>
+				<div class="absolute top-0 left-0 -mt-1 -ml-2">
+					<Button type="remove" onclick={() => removeShowFromWatchlist(watchlistItem.show.ids.trakt)}></Button>
 				</div>
-			{/each}
-		</div>
-	{:else}
-		<p>No TV Shows in your watchlist</p>
-	{/if}
-</div>
+				<div class="absolute top-0 right-0 -mt-1 -mr-2">
+					<Button type="move" onclick={() => moveShowToTracklist(watchlistItem.show.ids.trakt)}></Button>
+				</div>
+				<div class="flex grow flex-col justify-center overflow-hidden">
+					<div class="p-2 text-center text-lg font-bold">{watchlistItem.show.title}</div>
+				</div>
+			</MediaCard>
+		{/each}
+	</div>
+{:else}
+	<p>No TV Shows in your watchlist</p>
+{/if}

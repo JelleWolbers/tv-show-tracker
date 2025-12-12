@@ -1,4 +1,5 @@
 <script>
+	import MediaCard from "$lib/components/MediaCard.svelte"
 	import Button from "$lib/components/Button.svelte"
 	import { searchShows, searchQuery, searchResults, searchIsLoading, searchErrorMessage } from "$lib/stores/search.svelte.js"
 	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
@@ -84,7 +85,7 @@
 
 <h1 class="p-4 text-3xl">Search</h1>
 
-<div class="p-2">
+<div class="p-2 pb-4">
 	<input type="text" placeholder="Search shows..." bind:value={$searchQuery} onkeydown={handleKeydown} class="w-full rounded bg-gray-100 p-2 text-gray-900" />
 </div>
 
@@ -94,28 +95,25 @@
 	</div>
 {/if}
 
-<div class="p-2">
-	{#if $searchIsLoading}
-		<p>Loading...</p>
-	{:else if $searchErrorMessage}
-		<p class="text-red-600">Error: {$searchErrorMessage}</p>
-		<p>You can log in on the profile page</p>
-	{:else if $searchResults.length}
-		<div class="flex flex-col gap-2">
-			{#each $searchResults as searchResult}
-				<div class="flex h-30 w-full overflow-hidden rounded border bg-neutral-700">
-					<img src={`https://${searchResult.show.images.poster}`} alt={`${searchResult.show.title} poster image`} class="w-32 flex-none border-r object-cover" />
-					<div class="flex grow flex-col justify-around overflow-hidden">
-						<div class="p-2 text-center text-lg font-bold">{searchResult.show.title}</div>
-						<div class="flex justify-center gap-2 p-2">
-							<Button type="add" onclick={() => addShowToWatchlist(searchResult.show.ids.trakt)}>watchlist</Button>
-							<Button type="add" onclick={() => addShowToTracklist(searchResult.show.ids.trakt)}>tracklist</Button>
-						</div>
+{#if $searchIsLoading}
+	<p>Loading...</p>
+{:else if $searchErrorMessage}
+	<p class="text-red-600">Error: {$searchErrorMessage}</p>
+	<p>You can log in on the profile page</p>
+{:else if $searchResults.length}
+	<div class="flex flex-col gap-2">
+		{#each $searchResults as searchResult}
+			<MediaCard height="8rem" imageSrc={`https://${searchResult.show.images.poster}`} imageAlt={`${searchResult.show.title} poster image`}>
+				<div class="flex grow flex-col justify-around overflow-hidden">
+					<div class="p-2 text-center text-lg font-bold">{searchResult.show.title}</div>
+					<div class="flex justify-center gap-2 p-2">
+						<Button type="add" onclick={() => addShowToWatchlist(searchResult.show.ids.trakt)}>watchlist</Button>
+						<Button type="add" onclick={() => addShowToTracklist(searchResult.show.ids.trakt)}>tracklist</Button>
 					</div>
 				</div>
-			{/each}
-		</div>
-	{:else}
-		<p>No results</p>
-	{/if}
-</div>
+			</MediaCard>
+		{/each}
+	</div>
+{:else}
+	<p>No results</p>
+{/if}

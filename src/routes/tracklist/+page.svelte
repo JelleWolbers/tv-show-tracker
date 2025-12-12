@@ -1,5 +1,6 @@
 <script>
 	import Button from "$lib/components/Button.svelte"
+	import MediaCard from "$lib/components/MediaCard.svelte"
 	import { tracklist, tracklistIsLoading, tracklistErrorMessage, loadTracklist } from "$lib/stores/tracklist.svelte.js"
 	import { loadWatchlist } from "$lib/stores/watchlist.svelte"
 	import { delay } from "$lib/utils/delay"
@@ -128,43 +129,43 @@
 	</div>
 {/if}
 
-<div class="p-2">
-	{#if $tracklistIsLoading}
-		<p>Loading...</p>
-	{:else if $tracklistErrorMessage}
-		<p class="text-red-600">Error: {$tracklistErrorMessage}</p>
-		<p>You can log in on the profile page</p>
-	{:else if $tracklist.length}
-		<div class="flex flex-col gap-2">
-			{#each $tracklist as tracklistItem}
-				<div class="relative flex h-38 w-full rounded border bg-neutral-700">
-					<div class="absolute top-0 left-0 -mt-1 -ml-2">
-						<button class="flex size-6 cursor-pointer items-center justify-center rounded-full bg-red-600" onclick={() => removeShowFromTracklist(tracklistItem.show.ids.trakt)} aria-label="Remove from tracklist">
-							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-								<path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-							</svg>
-						</button>
-					</div>
-					<img src={`https://${tracklistItem.show.images.poster}`} alt={`${tracklistItem.show.title} poster image`} class="w-32 flex-none border-r object-cover" />
-					<div class="flex grow flex-col justify-around overflow-hidden">
-						<div class="truncate p-2 text-center text-lg font-bold">{tracklistItem.show.title}</div>
-						{#if tracklistItem.progress?.next_episode}
-							<div class="p-2">
-								<div class="text-center">S{pad(tracklistItem.progress?.next_episode?.season)}E{pad(tracklistItem.progress?.next_episode?.number)}</div>
-								<div class="truncate text-center">{tracklistItem.progress?.next_episode?.title}</div>
-							</div>
-						{:else}
-							<div class="p-2 text-center italic">No next episode</div>
-						{/if}
-						<div class="flex justify-center gap-2 p-2">
-							<Button type="move" onclick={() => moveShowToWatchlist(tracklistItem.show.ids.trakt)}>watchlist</Button>
-							<Button type="check" onclick={() => markEpisodeAsWatched(tracklistItem.progress?.next_episode?.ids.trakt)}>watched</Button>
-						</div>
-					</div>
+{#if $tracklistIsLoading}
+	<p>Loading...</p>
+{:else if $tracklistErrorMessage}
+	<p class="text-red-600">Error: {$tracklistErrorMessage}</p>
+	<p>You can log in on the profile page</p>
+{:else if $tracklist.length}
+	<div class="flex flex-col gap-2">
+		{#each $tracklist as tracklistItem}
+			<MediaCard height="12rem" imageSrc={`https://${tracklistItem.show.images.poster}`} imageAlt={`${tracklistItem.show.title} poster image`}>
+				<div class="absolute top-0 left-0 -mt-1 -ml-2">
+					<Button type="remove" onclick={() => removeShowFromTracklist(tracklistItem.show.ids.trakt)}></Button>
 				</div>
-			{/each}
-		</div>
-	{:else}
-		<p>No TV Shows in your tracklist</p>
-	{/if}
-</div>
+				<div class="absolute top-0 right-0 -mt-1 -mr-2">
+					<Button type="move" onclick={() => moveShowToWatchlist(tracklistItem.show.ids.trakt)}></Button>
+				</div>
+				<div class="flex grow flex-col overflow-hidden">
+					<div class="truncate p-2 text-center text-lg font-bold">{tracklistItem.show.title}</div>
+					{#if tracklistItem.progress?.next_episode}
+						<div class="flex items-center justify-center gap-2 p-2">
+							<Button type="previous"></Button>
+							<div>S{pad(tracklistItem.progress?.next_episode?.season)}E{pad(tracklistItem.progress?.next_episode?.number)}</div>
+							<Button type="next" onclick={() => markEpisodeAsWatched(tracklistItem.progress?.next_episode?.ids.trakt)}></Button>
+						</div>
+						<div class="grow">
+							<div class="truncate p-1 text-center">{tracklistItem.progress?.next_episode?.title}</div>
+							<div class="p-1 text-center text-xs">{tracklistItem.progress?.next_episode?.overview}</div>
+						</div>
+					{:else}
+						<div class="flex items-center justify-center gap-2 p-2">
+							<Button type="previous"></Button>
+							<div class="p-2 text-center italic">No next episode</div>
+						</div>
+					{/if}
+				</div>
+			</MediaCard>
+		{/each}
+	</div>
+{:else}
+	<p>No TV Shows in your tracklist</p>
+{/if}
