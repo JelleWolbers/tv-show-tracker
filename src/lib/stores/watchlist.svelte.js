@@ -1,4 +1,6 @@
 import { writable } from "svelte/store"
+import { addShowToTracklist } from "$lib/stores/tracklist.svelte.js"
+import { delay } from "$lib/utils/delay"
 
 export const watchlist = writable([])
 export const watchlistIsLoading = writable(false)
@@ -22,4 +24,62 @@ export async function loadWatchlist() {
 	} finally {
 		watchlistIsLoading.set(false)
 	}
+}
+
+export async function addShowToWatchlist(traktShowId) {
+	try {
+		const response = await fetch("/api/trakt/watchlist", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				shows: [{ ids: { trakt: traktShowId } }],
+			}),
+		})
+		const data = await response.json()
+		if (!response.ok) {
+			return { ok: false, message: data.error ?? "Request failed" }
+		}
+		if (data.added?.shows) {
+			await loadWatchlist()
+			return { ok: true, status: "added" }
+		} else if (data.existing?.shows) {
+			return { ok: true, status: "existing" }
+		}
+		console.warn("Unexpected response:", data)
+		return { ok: false, message: "Unexpected response" }
+	} catch (error) {
+		return { ok: false, message: error.message }
+	}
+}
+
+export async function removeShowFromWatchlist(traktShowId) {
+	try {
+		const response = await fetch("/api/trakt/watchlist", {
+			method: "DELETE",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				shows: [{ ids: { trakt: traktShowId } }],
+			}),
+		})
+		const data = await response.json()
+		if (!response.ok) {
+			return { ok: false, message: data.error ?? "Request failed" }
+		}
+		if (data.deleted?.shows) {
+			await loadWatchlist()
+			return { ok: true, status: "removed" }
+		} else if (data.not_found?.shows) {
+			return { ok: true, status: "not_found" }
+		}
+		console.warn("Unexpected response:", data)
+		return { ok: false, message: "Unexpected response" }
+	} catch (error) {
+		return { ok: false, message: error.message }
+	}
+}
+
+export async function moveShowToTracklist(traktShowId) {
+	await addShowToTracklist(traktShowId)
+	await delay(1100)
+	await removeShowFromWatchlist(traktShowId)
 }

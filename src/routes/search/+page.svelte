@@ -2,74 +2,42 @@
 	import MediaCard from "$lib/components/MediaCard.svelte"
 	import Button from "$lib/components/Button.svelte"
 	import { searchShows, searchQuery, searchResults, searchIsLoading, searchErrorMessage } from "$lib/stores/search.svelte.js"
-	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
-	import { loadWatchlist } from "$lib/stores/watchlist.svelte.js"
+	import { loadWatchlist, addShowToWatchlist } from "$lib/stores/watchlist.svelte.js"
+	import { loadTracklist, addShowToTracklist } from "$lib/stores/tracklist.svelte.js"
 
 	function handleKeydown(event) {
 		if (event.key === "Enter") searchShows()
 	}
 
-	async function addShowToWatchlist(traktShowId) {
-		try {
-			const response = await fetch("/api/trakt/watchlist", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({
-					shows: [{ ids: { trakt: traktShowId } }],
-				}),
-			})
-
-			const data = await response.json()
-
-			if (!response.ok) {
-				temporarilyShowStatusMessage(`Error: ${data.error}`)
-				return
-			}
-
-			if (data.added?.shows) {
-				temporarilyShowStatusMessage(`Added to watchlist!`)
-			} else if (data.existing?.shows) {
-				temporarilyShowStatusMessage(`Show is already on watchlist.`)
-			} else {
-				temporarilyShowStatusMessage(`Something went wrong..`)
-				console.warn(`Something went wrong in data response: `, data)
-			}
-
-			loadWatchlist()
-		} catch (error) {
-			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+	async function handleAddShowToWatchlist(traktShowId) {
+		const result = await addShowToWatchlist(traktShowId)
+		if (!result.ok) {
+			temporarilyShowStatusMessage(`Error: ${result.message}`)
+			return
+		}
+		switch (result.status) {
+			case "added":
+				temporarilyShowStatusMessage("Added to watchlist!")
+				break
+			case "existing":
+				temporarilyShowStatusMessage("Already on your watchlist")
+				break
 		}
 	}
 
-	async function addShowToTracklist(traktShowId) {
-		try {
-			const response = await fetch("/api/trakt/tracklist", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({
-					shows: [{ ids: { trakt: traktShowId } }],
-				}),
-			})
-
-			const data = await response.json()
-
-			if (!response.ok) {
-				temporarilyShowStatusMessage(`Error: ${data.error}`)
-				return
-			}
-
-			if (data.added?.shows) {
-				temporarilyShowStatusMessage(`Added to tracklist!`)
-			} else if (data.existing?.shows) {
-				temporarilyShowStatusMessage(`Show is already on tracklist.`)
-			} else {
-				temporarilyShowStatusMessage(`Something went wrong..`)
-				console.warn(`Something went wrong in data response: `, data)
-			}
-
-			loadTracklist()
-		} catch (error) {
-			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+	async function handleAddShowToTracklist(traktShowId) {
+		const result = await addShowToTracklist(traktShowId)
+		if (!result.ok) {
+			temporarilyShowStatusMessage(`Error: ${result.message}`)
+			return
+		}
+		switch (result.status) {
+			case "added":
+				temporarilyShowStatusMessage("Added to tracklist!")
+				break
+			case "existing":
+				temporarilyShowStatusMessage("Already on your tracklist")
+				break
 		}
 	}
 
@@ -107,8 +75,8 @@
 				<div class="flex grow flex-col justify-around overflow-hidden">
 					<div class="p-2 text-center text-lg font-bold">{searchResult.show.title}</div>
 					<div class="flex justify-center gap-2 p-2">
-						<Button type="add" onclick={() => addShowToWatchlist(searchResult.show.ids.trakt)}>watchlist</Button>
-						<Button type="add" onclick={() => addShowToTracklist(searchResult.show.ids.trakt)}>tracklist</Button>
+						<Button type="add" onclick={() => handleAddShowToWatchlist(searchResult.show.ids.trakt)}>watchlist</Button>
+						<Button type="add" onclick={() => handleAddShowToTracklist(searchResult.show.ids.trakt)}>tracklist</Button>
 					</div>
 				</div>
 			</MediaCard>

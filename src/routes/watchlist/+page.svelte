@@ -1,78 +1,27 @@
 <script>
 	import MediaCard from "$lib/components/MediaCard.svelte"
 	import Button from "$lib/components/Button.svelte"
-	import { loadTracklist } from "$lib/stores/tracklist.svelte.js"
-	import { watchlist, watchlistIsLoading, watchlistErrorMessage, loadWatchlist } from "$lib/stores/watchlist.svelte.js"
-	import { delay } from "$lib/utils/delay.js"
+	import { loadWatchlist, watchlist, watchlistIsLoading, watchlistErrorMessage, removeShowFromWatchlist, moveShowToTracklist } from "$lib/stores/watchlist.svelte.js"
 
-	async function moveShowToTracklist(traktShowId) {
-		await addShowToTracklist(traktShowId)
-		await delay(1100)
-		await removeShowFromWatchlist(traktShowId)
-	}
-
-	async function addShowToTracklist(traktShowId) {
-		try {
-			const response = await fetch("/api/trakt/tracklist", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({
-					shows: [{ ids: { trakt: traktShowId } }],
-				}),
-			})
-
-			const data = await response.json()
-
-			if (!response.ok) {
-				temporarilyShowStatusMessage(`Error: ${data.error}`)
-				return
-			}
-
-			if (data.added?.shows) {
-				temporarilyShowStatusMessage(`Added to tracklist!`)
-			} else if (data.existing?.shows) {
-				temporarilyShowStatusMessage(`Show is already on tracklist.`)
-			} else {
-				temporarilyShowStatusMessage(`Something went wrong..`)
-				console.warn(`Something went wrong in data response: `, data)
-			}
-
-			loadTracklist()
-		} catch (error) {
-			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+	async function handleRemoveShowFromWatchlist(traktShowId) {
+		const result = await removeShowFromWatchlist(traktShowId)
+		if (!result.ok) {
+			temporarilyShowStatusMessage(`Error: ${result.message}`)
+			return
+		}
+		switch (result.status) {
+			case "removed":
+				temporarilyShowStatusMessage("Removed from watchlist!")
+				break
+			case "not_found":
+				temporarilyShowStatusMessage("Show not found")
+				break
 		}
 	}
 
-	async function removeShowFromWatchlist(traktShowId) {
-		try {
-			const response = await fetch("/api/trakt/watchlist", {
-				method: "DELETE",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({
-					shows: [{ ids: { trakt: traktShowId } }],
-				}),
-			})
-
-			const data = await response.json()
-
-			if (!response.ok) {
-				temporarilyShowStatusMessage(`Error: ${data.error}`)
-				return
-			}
-
-			if (data.deleted?.shows) {
-				temporarilyShowStatusMessage(`Removed from watchlist!`)
-			} else if (data.not_found?.shows) {
-				temporarilyShowStatusMessage(`Show not found.`)
-			} else {
-				temporarilyShowStatusMessage(`Something went wrong..`)
-				console.warn(`Something went wrong in data response: `, data)
-			}
-
-			loadWatchlist()
-		} catch (error) {
-			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
-		}
+	async function handleMoveShowToTracklist(traktShowId) {
+		await moveShowToTracklist(traktShowId)
+		temporarilyShowStatusMessage("Moved show to tracklist!")
 	}
 
 	function temporarilyShowStatusMessage(message, duration = 3000) {
@@ -103,10 +52,10 @@
 		{#each $watchlist as watchlistItem}
 			<MediaCard height="6rem" imageSrc={`https://${watchlistItem.show.images.poster}`} imageAlt={`${watchlistItem.show.title} poster image`}>
 				<div class="absolute top-0 left-0 -mt-1 -ml-2">
-					<Button type="remove" onclick={() => removeShowFromWatchlist(watchlistItem.show.ids.trakt)}></Button>
+					<Button type="remove" onclick={() => handleRemoveShowFromWatchlist(watchlistItem.show.ids.trakt)}></Button>
 				</div>
 				<div class="absolute top-0 right-0 -mt-1 -mr-2">
-					<Button type="move-right" onclick={() => moveShowToTracklist(watchlistItem.show.ids.trakt)}></Button>
+					<Button type="move-right" onclick={() => handleMoveShowToTracklist(watchlistItem.show.ids.trakt)}></Button>
 				</div>
 				<div class="flex grow flex-col justify-center overflow-hidden">
 					<div class="p-2 text-center text-lg font-bold">{watchlistItem.show.title}</div>

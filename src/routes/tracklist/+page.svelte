@@ -1,141 +1,58 @@
 <script>
 	import Button from "$lib/components/Button.svelte"
 	import MediaCard from "$lib/components/MediaCard.svelte"
-	import { tracklist, tracklistIsLoading, tracklistErrorMessage, loadTracklist } from "$lib/stores/tracklist.svelte.js"
-	import { loadWatchlist } from "$lib/stores/watchlist.svelte"
-	import { delay } from "$lib/utils/delay"
+	import { loadTracklist, tracklist, tracklistIsLoading, tracklistErrorMessage, removeShowFromTracklist, moveShowToWatchlist, markEpisodeAsWatched, markEpisodeAsNotWatched } from "$lib/stores/tracklist.svelte.js"
 
-	async function moveShowToWatchlist(traktShowId) {
-		await addShowToWatchlist(traktShowId)
-		await delay(1100)
-		await removeShowFromTracklist(traktShowId)
-	}
-
-	async function addShowToWatchlist(traktShowId) {
-		try {
-			const response = await fetch("/api/trakt/watchlist", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({
-					shows: [{ ids: { trakt: traktShowId } }],
-				}),
-			})
-
-			const data = await response.json()
-
-			if (!response.ok) {
-				temporarilyShowStatusMessage(`Error: ${data.error}`)
-				return
-			}
-
-			if (data.added?.shows) {
-				temporarilyShowStatusMessage(`Added to watchlist!`)
-			} else if (data.existing?.shows) {
-				temporarilyShowStatusMessage(`Show is already on watchlist.`)
-			} else {
-				temporarilyShowStatusMessage(`Something went wrong..`)
-				console.warn(`Something went wrong in data response: `, data)
-			}
-
-			loadWatchlist()
-		} catch (error) {
-			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+	async function handleRemoveShowFromTracklist(traktShowId) {
+		const result = await removeShowFromTracklist(traktShowId)
+		if (!result.ok) {
+			temporarilyShowStatusMessage(`Error: ${result.message}`)
+			return
+		}
+		switch (result.status) {
+			case "removed":
+				temporarilyShowStatusMessage("Removed from tracklist!")
+				break
+			case "not_found":
+				temporarilyShowStatusMessage("Show not found")
+				break
 		}
 	}
 
-	async function removeShowFromTracklist(traktShowId) {
-		try {
-			const response = await fetch("/api/trakt/tracklist", {
-				method: "DELETE",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({
-					shows: [{ ids: { trakt: traktShowId } }],
-				}),
-			})
+	async function handleMoveShowToWatchlist(traktShowId) {
+		await moveShowToWatchlist(traktShowId)
+		temporarilyShowStatusMessage("Moved show to watchlist!")
+	}
 
-			const data = await response.json()
-
-			if (!response.ok) {
-				temporarilyShowStatusMessage(`Error: ${data.error}`)
-				return
-			}
-
-			if (data.deleted?.shows) {
-				temporarilyShowStatusMessage(`Removed from tracklist!`)
-			} else if (data.not_found?.shows) {
-				temporarilyShowStatusMessage(`Show not found.`)
-			} else {
-				temporarilyShowStatusMessage(`Something went wrong..`)
-				console.warn(`Something went wrong in data response: `, data)
-			}
-
-			loadTracklist()
-		} catch (error) {
-			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+	async function handleMarkEpisodeAsWatched(traktEpisodeId) {
+		const result = await markEpisodeAsWatched(traktEpisodeId)
+		if (!result.ok) {
+			temporarilyShowStatusMessage(`Error: ${result.message}`)
+			return
+		}
+		switch (result.status) {
+			case "marked_watched":
+				temporarilyShowStatusMessage("Episode marked as watched!")
+				break
+			case "not_found":
+				temporarilyShowStatusMessage("Episode not found")
+				break
 		}
 	}
 
-	async function markEpisodeAsWatched(traktEpisodeId) {
-		try {
-			const response = await fetch("/api/trakt/progress", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({
-					episodes: [{ ids: { trakt: traktEpisodeId } }],
-				}),
-			})
-
-			const data = await response.json()
-
-			if (!response.ok) {
-				temporarilyShowStatusMessage(`Error: ${data.error}`)
-				return
-			}
-
-			if (data.added?.episodes) {
-				temporarilyShowStatusMessage(`Episode marked as watched!`)
-			} else if (data.not_found?.episodes) {
-				temporarilyShowStatusMessage(`Episode not found.`)
-			} else {
-				temporarilyShowStatusMessage(`Something went wrong..`)
-				console.warn(`Something went wrong in data response: `, data)
-			}
-
-			loadTracklist()
-		} catch (error) {
-			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+	async function handleMarkEpisodeAsNotWatched(traktEpisodeId) {
+		const result = await markEpisodeAsNotWatched(traktEpisodeId)
+		if (!result.ok) {
+			temporarilyShowStatusMessage(`Error: ${result.message}`)
+			return
 		}
-	}
-
-	async function markEpisodeAsNotWatched(traktEpisodeId) {
-		try {
-			const response = await fetch("/api/trakt/progress", {
-				method: "DELETE",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({
-					episodes: [{ ids: { trakt: traktEpisodeId } }],
-				}),
-			})
-
-			const data = await response.json()
-
-			if (!response.ok) {
-				temporarilyShowStatusMessage(`Error: ${data.error}`)
-				return
-			}
-
-			if (data.deleted?.episodes) {
-				temporarilyShowStatusMessage(`Episode marked as not watched!`)
-			} else if (data.not_found?.episodes) {
-				temporarilyShowStatusMessage(`Episode not found.`)
-			} else {
-				temporarilyShowStatusMessage(`Something went wrong..`)
-				console.warn(`Something went wrong in data response: `, data)
-			}
-
-			loadTracklist()
-		} catch (error) {
-			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+		switch (result.status) {
+			case "marked_not_watched":
+				temporarilyShowStatusMessage("Episode marked as not watched!")
+				break
+			case "not_found":
+				temporarilyShowStatusMessage("Episode not found")
+				break
 		}
 	}
 
@@ -171,18 +88,18 @@
 		{#each $tracklist as tracklistItem}
 			<MediaCard height="12rem" imageSrc={`https://${tracklistItem.show.images.poster}`} imageAlt={`${tracklistItem.show.title} poster image`}>
 				<div class="absolute top-0 left-0 -mt-1 -ml-2">
-					<Button type="remove" onclick={() => removeShowFromTracklist(tracklistItem.show.ids.trakt)}></Button>
+					<Button type="remove" onclick={() => handleRemoveShowFromTracklist(tracklistItem.show.ids.trakt)}></Button>
 				</div>
 				<div class="absolute top-0 right-0 -mt-1 -mr-2">
-					<Button type="move-left" onclick={() => moveShowToWatchlist(tracklistItem.show.ids.trakt)}></Button>
+					<Button type="move-left" onclick={() => handleMoveShowToWatchlist(tracklistItem.show.ids.trakt)}></Button>
 				</div>
 				<div class="flex grow flex-col overflow-hidden">
 					<div class="truncate p-2 text-center text-lg font-bold">{tracklistItem.show.title}</div>
 					{#if tracklistItem.progress?.next_episode}
 						<div class="flex items-center justify-center gap-2 p-2">
-							<Button type="previous" onclick={() => markEpisodeAsNotWatched(tracklistItem.progress?.last_episode?.ids.trakt)}></Button>
+							<Button type="previous" onclick={() => handleMarkEpisodeAsNotWatched(tracklistItem.progress?.last_episode?.ids.trakt)}></Button>
 							<div>S{pad(tracklistItem.progress?.next_episode?.season)}E{pad(tracklistItem.progress?.next_episode?.number)}</div>
-							<Button type="next" onclick={() => markEpisodeAsWatched(tracklistItem.progress?.next_episode?.ids.trakt)}></Button>
+							<Button type="next" onclick={() => handleMarkEpisodeAsWatched(tracklistItem.progress?.next_episode?.ids.trakt)}></Button>
 						</div>
 						<div class="grow">
 							<div class="truncate p-1 text-center">{tracklistItem.progress?.next_episode?.title}</div>
