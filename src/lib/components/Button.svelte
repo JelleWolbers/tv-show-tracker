@@ -1,4 +1,5 @@
 <script>
+	import { onMount } from "svelte"
 	import PlusIcon from "$lib/assets/PlusIcon.svelte"
 	import MinusIcon from "$lib/assets/MinusIcon.svelte"
 	import CrossIcon from "$lib/assets/CrossIcon.svelte"
@@ -11,7 +12,9 @@
 
 	const { children, onclick, type } = $props()
 
-	let IconComponent, colorClass
+	let IconComponent = $state()
+	let colorClass = $state()
+
 	switch (type) {
 		case "add":
 			IconComponent = PlusIcon
