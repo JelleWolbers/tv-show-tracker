@@ -83,17 +83,17 @@
 	let temporaryStatusMessage = ""
 </script>
 
+{#if temporaryStatusMessage}
+	<div class="fixed top-0 right-0 left-0 z-50">
+		<div class="bg-yellow-600 p-4 text-center text-lg font-bold">{temporaryStatusMessage}</div>
+	</div>
+{/if}
+
 <h1 class="p-4 text-3xl">Search</h1>
 
 <div class="p-2 pb-4">
 	<input type="text" placeholder="Search shows..." bind:value={$searchQuery} onkeydown={handleKeydown} class="w-full rounded bg-gray-100 p-2 text-gray-900" />
 </div>
-
-{#if temporaryStatusMessage}
-	<div class="p-2">
-		<div class="bg-yellow-600 p-2 text-center">{temporaryStatusMessage}</div>
-	</div>
-{/if}
 
 {#if $searchIsLoading}
 	<p>Loading...</p>

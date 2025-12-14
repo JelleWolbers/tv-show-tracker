@@ -85,13 +85,13 @@
 	let temporaryStatusMessage = ""
 </script>
 
-<h1 class="p-4 text-3xl">Watchlist</h1>
-
 {#if temporaryStatusMessage}
-	<div class="p-2">
-		<div class="bg-yellow-600 p-2 text-center">{temporaryStatusMessage}</div>
+	<div class="fixed top-0 right-0 left-0 z-50">
+		<div class="bg-yellow-600 p-4 text-center text-lg font-bold">{temporaryStatusMessage}</div>
 	</div>
 {/if}
+
+<h1 class="p-4 text-3xl">Watchlist</h1>
 
 {#if $watchlistIsLoading}
 	<p>Loading...</p>
