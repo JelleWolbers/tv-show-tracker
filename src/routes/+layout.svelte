@@ -27,31 +27,30 @@
 	<main class="relative flex-1 overflow-y-auto p-2">
 		{@render children?.()}
 	</main>
-
-	<footer class="flex h-24 w-full justify-around bg-cyan-600 p-2">
-		<a href="/search" class="flex flex-col items-center">
-			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width={isPathActive("/search") ? 2 : 1.5} stroke="currentColor" class="size-6">
-				<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+	<footer class="flex h-24 w-full items-start justify-around bg-cyan-700 p-2">
+		<a href="/search" class="flex flex-col items-center rounded px-4 py-1" class:bg-cyan-600={isPathActive("/search")}>
+			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="size-6">
+				<path stroke-linecap="round" stroke-width="2" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
 			</svg>
-			<div class:font-bold={isPathActive("/search")}>Search</div>
+			<div>Search</div>
 		</a>
-		<a href="/watchlist" class="flex flex-col items-center">
-			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width={isPathActive("/watchlist") ? 2 : 1.5} stroke="currentColor" class="size-6">
-				<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+		<a href="/watchlist" class="flex flex-col items-center rounded px-4 py-1" class:bg-cyan-600={isPathActive("/watchlist")}>
+			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="size-6">
+				<path stroke-linecap="round" stroke-width="2" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
 			</svg>
-			<div class:font-bold={isPathActive("/watchlist")}>Watchlist</div>
+			<div>Watchlist</div>
 		</a>
-		<a href="/tracklist" class="flex flex-col items-center">
-			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width={isPathActive("/tracklist") ? 2 : 1.5} stroke="currentColor" class="size-6">
-				<path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+		<a href="/tracklist" class="flex flex-col items-center rounded px-4 py-1" class:bg-cyan-600={isPathActive("/tracklist")}>
+			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="size-6">
+				<path stroke-linecap="round" stroke-width="2" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
 			</svg>
-			<div class:font-bold={isPathActive("/tracklist")}>Tracklist</div>
+			<div>Tracklist</div>
 		</a>
-		<a href="/profile" class="flex flex-col items-center">
-			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width={isPathActive("/profile") ? 2 : 1.5} stroke="currentColor" class="size-6">
-				<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+		<a href="/profile" class="flex flex-col items-center rounded px-4 py-1" class:bg-cyan-600={isPathActive("/profile")}>
+			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="size-6">
+				<path stroke-linecap="round" stroke-width="2" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
 			</svg>
-			<div class:font-bold={isPathActive("/profile")}>Profile</div>
+			<div>Profile</div>
 		</a>
 	</footer>
 </div>
