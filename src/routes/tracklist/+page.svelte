@@ -103,7 +103,7 @@
 						</div>
 						<div class="grow">
 							<div class="truncate p-1 text-center">{tracklistItem.progress?.next_episode?.title}</div>
-							<div class="p-1 text-center text-xs">{tracklistItem.progress?.next_episode?.overview}</div>
+							<div class="line-clamp-4 p-1 text-center text-xs">{tracklistItem.progress?.next_episode?.overview}</div>
 						</div>
 					{:else}
 						<div class="flex items-center justify-center gap-2 p-2">
