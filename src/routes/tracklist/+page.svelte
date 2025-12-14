@@ -107,6 +107,38 @@
 		}
 	}
 
+	async function markEpisodeAsNotWatched(traktEpisodeId) {
+		try {
+			const response = await fetch("/api/trakt/progress", {
+				method: "DELETE",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					episodes: [{ ids: { trakt: traktEpisodeId } }],
+				}),
+			})
+
+			const data = await response.json()
+
+			if (!response.ok) {
+				temporarilyShowStatusMessage(`Error: ${data.error}`)
+				return
+			}
+
+			if (data.deleted?.episodes) {
+				temporarilyShowStatusMessage(`Episode marked as not watched!`)
+			} else if (data.not_found?.episodes) {
+				temporarilyShowStatusMessage(`Episode not found.`)
+			} else {
+				temporarilyShowStatusMessage(`Something went wrong..`)
+				console.warn(`Something went wrong in data response: `, data)
+			}
+
+			loadTracklist()
+		} catch (error) {
+			temporarilyShowStatusMessage(`Fetch error: ${error.message}`)
+		}
+	}
+
 	function temporarilyShowStatusMessage(message, duration = 3000) {
 		temporaryStatusMessage = message
 		setTimeout(() => {
@@ -148,7 +180,7 @@
 					<div class="truncate p-2 text-center text-lg font-bold">{tracklistItem.show.title}</div>
 					{#if tracklistItem.progress?.next_episode}
 						<div class="flex items-center justify-center gap-2 p-2">
-							<Button type="previous"></Button>
+							<Button type="previous" onclick={() => markEpisodeAsNotWatched(tracklistItem.progress?.last_episode?.ids.trakt)}></Button>
 							<div>S{pad(tracklistItem.progress?.next_episode?.season)}E{pad(tracklistItem.progress?.next_episode?.number)}</div>
 							<Button type="next" onclick={() => markEpisodeAsWatched(tracklistItem.progress?.next_episode?.ids.trakt)}></Button>
 						</div>
