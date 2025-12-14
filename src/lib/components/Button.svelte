@@ -2,6 +2,7 @@
 	import PlusIcon from "$lib/assets/PlusIcon.svelte"
 	import MinusIcon from "$lib/assets/MinusIcon.svelte"
 	import CrossIcon from "$lib/assets/CrossIcon.svelte"
+	import ArrowLeftIcon from "$lib/assets/ArrowLeftIcon.svelte"
 	import ArrowRightIcon from "$lib/assets/ArrowRightIcon.svelte"
 	import CheckIcon from "$lib/assets/CheckIcon.svelte"
 	import ChevronLeftIcon from "$lib/assets/ChevronLeftIcon.svelte"
@@ -20,9 +21,13 @@
 			IconComponent = CrossIcon
 			colorClass = "bg-red-600"
 			break
-		case "move":
+		case "move-right":
 			colorClass = "bg-yellow-600"
 			IconComponent = ArrowRightIcon
+			break
+		case "move-left":
+			colorClass = "bg-yellow-600"
+			IconComponent = ArrowLeftIcon
 			break
 		case "check":
 			colorClass = "bg-cyan-600"

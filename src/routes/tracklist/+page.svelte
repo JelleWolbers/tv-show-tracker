@@ -174,7 +174,7 @@
 					<Button type="remove" onclick={() => removeShowFromTracklist(tracklistItem.show.ids.trakt)}></Button>
 				</div>
 				<div class="absolute top-0 right-0 -mt-1 -mr-2">
-					<Button type="move" onclick={() => moveShowToWatchlist(tracklistItem.show.ids.trakt)}></Button>
+					<Button type="move-left" onclick={() => moveShowToWatchlist(tracklistItem.show.ids.trakt)}></Button>
 				</div>
 				<div class="flex grow flex-col overflow-hidden">
 					<div class="truncate p-2 text-center text-lg font-bold">{tracklistItem.show.title}</div>
